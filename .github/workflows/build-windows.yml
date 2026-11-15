@@ -6,6 +6,10 @@ on:
       unstable:
         type: boolean
         required: true
+      host-only:
+        description: Build without the auxiliary guest CE applications
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -61,6 +65,7 @@ jobs:
         run: python tools/stamp_version.py --run=${{ github.run_number }} --sha=${{ github.sha }} --host-branch=${{ env.HOST_BRANCH }}
 
       - name: Fetch the CE apps
+        if: ${{ !inputs.host-only }}
         uses: actions/download-artifact@v4
         with:
           name: ce-apps
@@ -77,7 +82,7 @@ jobs:
 
       - name: Build
         shell: pwsh
-        run: python build.py --config Release --mode production ${{ inputs.unstable && '--unstable' || '' }} --ce-apps-from=ci/ce_apps
+        run: python build.py --config Release --mode production ${{ inputs.unstable && '--unstable' || '' }} ${{ inputs.host-only && '--no-ce-apps' || '--ce-apps-from=ci/ce_apps' }}
 
       - uses: ./.github/actions/compiler-cache
         if: ${{ !cancelled() }}
