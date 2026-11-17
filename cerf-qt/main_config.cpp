@@ -17,7 +17,7 @@ constexpr const char* kDeviceConfigOptions[] = {
     cerfcore::kArgScreenHeight, cerfcore::kArgScreenDpi,       cerfcore::kArgScreenBpp,
     cerfcore::kArgScreenRefreshRate, cerfcore::kArgGaShareFolder, cerfcore::kArgBoot,
     cerfcore::kArgStatePath,   cerfcore::kArgTab,              cerfcore::kArgGaFontSize,
-    cerfcore::kArgGaAutorun};
+    cerfcore::kArgGaAutorun,   cerfcore::kArgRecordAudio};
 
 constexpr const char* kDeviceConfigFlags[] = {cerfcore::kArgDisableNetwork, cerfcore::kArgGuestAdditions,
                                               cerfcore::kArgFullScreen, cerfcore::kArgNoFocus,
